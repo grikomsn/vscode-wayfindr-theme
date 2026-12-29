@@ -16,9 +16,8 @@ if (action === 'package') {
   command = 'code-insiders';
   args = ['--install-extension', output, '--force', ...process.argv.slice(3)];
 } else if (action === 'publish') {
-  if (!process.env.VSCE_PAT) throw new Error('Set VSCE_PAT before publishing');
   command = 'vsce';
-  args = ['publish', '--packagePath', output, '--skip-duplicate'];
+  args = ['publish', '--oidc', '--packagePath', output, '--skip-duplicate'];
 } else {
   throw new Error('Expected package, sideload, or publish');
 }

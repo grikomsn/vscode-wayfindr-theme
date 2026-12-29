@@ -11,6 +11,7 @@ concurrency:
 
 permissions:
   contents: write
+  id-token: write
   pull-requests: write
 
 jobs:
@@ -56,8 +57,6 @@ jobs:
         run: npm run package
       - name: Publish to Visual Studio Marketplace
         if: steps.release.outputs.publish == 'true'
-        env:
-          VSCE_PAT: ${{ secrets.VSCE_PAT }}
         run: npm run release
       - name: Create GitHub release
         if: steps.release.outputs.publish == 'true'

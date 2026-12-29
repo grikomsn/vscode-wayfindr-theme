@@ -9,11 +9,11 @@ Extension: `grikomsn.wayfindr-theme`. Releases follow the sibling Copilot Chat p
 
 Changesets handles versioning only; nothing is published to npm. Packaging uses the manifest version and rewrites README links to GitHub. Development files and dependencies are excluded.
 
-## Credential
+## Trusted publishing
 
-The repository's **VSCE_PAT** Actions secret contains a dedicated, organization-scoped `grikomsn` PAT with **Marketplace (Manage)**. Publisher access was verified on October 20, 2026. Rotate it before **January 18, 2027**.
+The Release workflow publishes with `vsce publish --oidc`: GitHub Actions requests a short-lived OIDC token (`id-token: write`) and the Marketplace exchanges it, so no access token is stored. The `vscode-wayfindr-theme release` policy on the [`grikomsn` publisher](https://marketplace.visualstudio.com/manage/publishers/grikomsn/trustedpublishing) accepts only `release.yml` in `grikomsn/vscode-wayfindr-theme`. Update that policy before renaming the workflow or moving the repository.
 
-Verify replacements with `vsce verify-pat grikomsn`, then update the secret. Keep tokens out of source, command arguments, logs, screenshots, and chat; never regenerate a sibling project's token.
+There is no token fallback; if the exchange fails, the release fails.
 
 ## Local package
 
@@ -22,6 +22,6 @@ npm ci
 npm run package
 ```
 
-`npm run release` publishes the packaged VSIX using `VSCE_PAT`; use the version PR for normal releases.
+`npm run release` publishes the packaged VSIX and works only inside GitHub Actions; use the version PR for releases.
 
-[VS Code publishing guide](https://code.visualstudio.com/api/working-with-extensions/publishing-extension) · [Azure PAT management](https://learn.microsoft.com/en-us/azure/devops/organizations/accounts/use-personal-access-tokens-to-authenticate?view=azure-devops)
+[VS Code publishing guide](https://code.visualstudio.com/api/working-with-extensions/publishing-extension)
