@@ -6,7 +6,7 @@ Wayfindr's [homepage](https://wayfindr.io/) and [stylesheet](https://wayfindr.io
 
 The extension uses declarative `contributes.themes` entries with `vs` / `vs-dark` bases, semantic colors, and TextMate fallbacks. It has no activation code or runtime dependencies. The declared VS Code 1.85 floor has not been visually tested on that version.
 
-Build tools are pinned in the lockfile. `@vscode/vsce` 4.0.0 packages with `--no-dependencies`; F5 launches the development host, and **Developer: Inspect Editor Tokens and Scopes** helps verify syntax colors.
+Build tools are pinned in the lockfile. `@vscode/vsce` 4.1.1 packages with `--no-dependencies`; F5 launches the development host, and **Developer: Inspect Editor Tokens and Scopes** helps verify syntax colors.
 
 References:
 
