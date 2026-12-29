@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.2
+
+### Patch Changes
+
+- ffaa43c: Publish to the Visual Studio Marketplace with trusted publishing instead of a stored access token. The themes are unchanged.
+
 ## 0.3.1
 
 ### Patch Changes
